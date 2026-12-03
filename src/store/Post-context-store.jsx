@@ -5,28 +5,29 @@ import { createContext } from 'react'
 const DefaultData = [
     {
         postId: 1,
-        TitleElement: "this is first para ",
-        DescriptionElement: "first title ",
-        userIdElement: 23
+        Title: "this is first para ",
+        Description: "first title ",
+        userId: 21
     },
 
     {
-        id: 2,
-        para: "my constent love is priya ,i do something else for that",
-        title: "constent love ",
-        like: 23
-    }, {
-        id: 3,
-        para: "this is first para ",
-        title: "pahla title ",
-        like: 23
+       postId: 2,
+        Title: "my constent love is priya ,i do something else for that",
+        Description: "constent love ",
+         userId: 22
+    },
+     {
+        postId: 3,
+        Title: "this is first para ",
+         Description: "pahla title ",
+         userId: 23
     },
 
     {
-        id: 4,
-        para: "my constent love is priya ,i do something else for that",
-        title: "constent love ",
-        like: 23
+        postId: 4,
+        Title: "my constent love is priya ,i do something else for that",
+        Description: "constent love ",
+          userId: 24
     }
 
 ]
@@ -42,7 +43,7 @@ const PostdataReducer = (crrPostList, action) => {
         newPostList = crrPostList.filter(data => data.postId !== action.payload.postId)
     } else if (action.type === "ADD_POST") {
     newPostList = [action.payload,...newPostList]
-    console.log(action.payload)
+    // console.log(action.payload)
         
     }
     return newPostList;
@@ -53,16 +54,16 @@ const PostdataReducer = (crrPostList, action) => {
 const PostContextProvider = ({ children }) => {
     const [PostData, dispatchPostData] = useReducer(PostdataReducer, DefaultData)
 
-    const addPost = (TitleElement, DescriptionElement, GoalElement, userIdElement, selectElement,postId) => {
+    const addPost = (Title, Description, Goal, userId, select,postId) => {
         dispatchPostData({
             type: "ADD_POST",
             payload: {
                 postId,
-                TitleElement,
-                DescriptionElement,
-                GoalElement,
-                userIdElement,
-                selectElement
+                Title,
+                Description,
+                Goal,
+                userId,
+                select
             }
         })
 

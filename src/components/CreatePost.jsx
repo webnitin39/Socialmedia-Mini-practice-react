@@ -10,18 +10,36 @@ const CreatePost = () => {
     const GoalElement = useRef()
     const userIdElement = useRef()
     const selectElement = useRef()
-    const postId =  new Date().toLocaleString()
+
 
 
     const handleSubmit = (event) => {
         event.preventDefault()
+
+        const Title = TitleElement.current.value
+        const Description = DescriptionElement.current.value
+        const Goal = GoalElement.current.value
+        const UserId = userIdElement.current.value
+        const Select = selectElement.current.value
+        const postId = new Date().toLocaleString()
+
+
+         TitleElement.current.value=""
+         DescriptionElement.current.value=""
+         GoalElement.current.value=""
+         userIdElement.current.value=""
+         selectElement.current.value=""
+
+
+
         addPost(
-            TitleElement.current.value,
-            DescriptionElement.current.value,
-            GoalElement.current.value,
-            userIdElement.current.value,
-            selectElement.current.value,
-            postId)
+            Title,
+            Description,
+            Goal,
+            UserId,
+            Select,
+            postId
+        )
     }
 
     return (
@@ -46,7 +64,7 @@ const CreatePost = () => {
                 </div>
                 <div className="form-floating">
                     <select className="form-select" defaultValue="Story" ref={selectElement} id="floatingSelectDisabled" aria-label="Floating label disabled select example" >
-                       
+
 
                         <option value="Reel">Reel</option>
                         <option value="Post">Post</option>
