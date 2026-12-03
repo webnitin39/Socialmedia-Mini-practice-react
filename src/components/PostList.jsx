@@ -3,16 +3,16 @@ import { PostContext } from '../store/Post-context-store'
 import Post from './Post'
 
 const PostList = () => {
-    const {DefaultData} = useContext(PostContext)
-    console.log(DefaultData)
+  const { PostData } = useContext(PostContext)
+
   return (
-   <>
-   {DefaultData.map(data =><Post key={data.id} data={data}/> )}
+    <div className='post-list-container'>
+      {PostData.map(data => <Post key={data.postId} data={data} />)}
 
 
-  
 
-  </>
+
+    </div>
 
 
   )

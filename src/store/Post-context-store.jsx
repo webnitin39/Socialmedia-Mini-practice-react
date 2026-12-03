@@ -3,42 +3,84 @@ import { createContext } from 'react'
 
 
 const DefaultData = [
-   { id: 1,
-    para:"this is first para ",
-    title:"pahla title "},
+    {
+        postId: 1,
+        TitleElement: "this is first para ",
+        DescriptionElement: "first title ",
+        userIdElement: 23
+    },
 
-    { id: 2,
-    para:"my constent love is priya ,i do something else for that",
-    title:"constent love "}
+    {
+        id: 2,
+        para: "my constent love is priya ,i do something else for that",
+        title: "constent love ",
+        like: 23
+    }, {
+        id: 3,
+        para: "this is first para ",
+        title: "pahla title ",
+        like: 23
+    },
+
+    {
+        id: 4,
+        para: "my constent love is priya ,i do something else for that",
+        title: "constent love ",
+        like: 23
+    }
 
 ]
-
-const PostAction = (DefaultData ,addPost,dltPost)=>{
-
-}
-
 export const PostContext = createContext({
-    PostData:"",
+    PostData: "",
     addPost: () => { },
     dltPost: () => { }
 })
 
+const PostdataReducer = (crrPostList, action) => {
+    let newPostList = crrPostList
+    if (action.type === "DLT_POST") {
+        newPostList = crrPostList.filter(data => data.postId !== action.payload.postId)
+    } else if (action.type === "ADD_POST") {
+    newPostList = [action.payload,...newPostList]
+    console.log(action.payload)
+        
+    }
+    return newPostList;
+};
+
+
 
 const PostContextProvider = ({ children }) => {
+    const [PostData, dispatchPostData] = useReducer(PostdataReducer, DefaultData)
 
-    
-const [PostData, dispatch] = useReducer( PostAction, DefaultData)
+    const addPost = (TitleElement, DescriptionElement, GoalElement, userIdElement, selectElement,postId) => {
+        dispatchPostData({
+            type: "ADD_POST",
+            payload: {
+                postId,
+                TitleElement,
+                DescriptionElement,
+                GoalElement,
+                userIdElement,
+                selectElement
+            }
+        })
 
-const addPost = ()=>{
 
-};
-const dltPost= ()=>{
 
-};
-    
+    };
+    const dltPost = (postId) => {
+        dispatchPostData({
+            type: "DLT_POST",
+            payload: {
+                postId,
+            },
+        })
+    };
+
     return (
         <PostContext.Provider value={{
-            DefaultData,
+            PostData,
             addPost,
             dltPost
         }}>

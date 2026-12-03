@@ -10,22 +10,26 @@ import Footer from './components/Footer';
 import PostList from './components/PostList';
 
 import PostContextProvider from './store/Post-context-store';
+import CreatePost from './components/CreatePost';
+import { useState } from 'react';
 
 function App() {
 
-
+  const [selective, setSelective] = useState("Home")
 
   return (
     <PostContextProvider>
       <div className='app_container'>
 
-        <Sidebar></Sidebar>
+        <Sidebar setSelective={setSelective} selective={selective} />
 
         <div className='content'>
           <Header></Header>
+          {
+            selective === "Home" ? <PostList></PostList> : <CreatePost></CreatePost>
+          }
 
 
-          <PostList></PostList>
 
           <Footer></Footer>
         </div>
