@@ -1,48 +1,54 @@
-import React, { useContext, useReducer } from 'react'
+import React, { useReducer } from 'react'
 import { createContext } from 'react'
 
 
 const DefaultData = [
     {
-        postId: 1,
-        Title: "this is first para ",
-        Description: "first title ",
+        id: 1,
+        title: "this is first para ",
+        body: "first title ",
         userId: 21
     },
 
     {
-       postId: 2,
-        Title: "my constent love is priya ,i do something else for that",
-        Description: "constent love ",
+       id: 2,
+        title: "my constent love is priya ,i do something else for that",
+        body: "constent love ",
          userId: 22
     },
      {
-        postId: 3,
-        Title: "this is first para ",
-         Description: "pahla title ",
+        id: 3,
+        title: "this is first para ",
+         body: "pahla title ",
          userId: 23
     },
 
     {
-        postId: 4,
-        Title: "my constent love is priya ,i do something else for that",
-        Description: "constent love ",
+        id: 4,
+        title: "my constent love is priya ,i do something else for that",
+        body: "constent love ",
           userId: 24
     }
 
 ]
+
 export const PostContext = createContext({
     PostData: "",
     addPost: () => { },
-    dltPost: () => { }
+    dltPost: () => { },
+    addInitialPost:() =>{}
 })
 
 const PostdataReducer = (crrPostList, action) => {
     let newPostList = crrPostList
     if (action.type === "DLT_POST") {
-        newPostList = crrPostList.filter(data => data.postId !== action.payload.postId)
+        newPostList = crrPostList.filter(data => data.id !== action.payload.id)
     } else if (action.type === "ADD_POST") {
     newPostList = [action.payload,...newPostList]
+    // console.log(action.payload)
+        
+    } else if (action.type === "ADD_Initial_POST") {
+    newPostList = action.payload.posts
     // console.log(action.payload)
         
     }
@@ -52,29 +58,39 @@ const PostdataReducer = (crrPostList, action) => {
 
 
 const PostContextProvider = ({ children }) => {
-    const [PostData, dispatchPostData] = useReducer(PostdataReducer, DefaultData)
-
-    const addPost = (Title, Description, Goal, userId, select,postId) => {
+    const [PostData, dispatchPostData] = useReducer(PostdataReducer, [])
+    const addPost = (title, body, Goal, userId, tags,id) => {
         dispatchPostData({
             type: "ADD_POST",
             payload: {
-                postId,
-                Title,
-                Description,
+                id,
+                title,
+                body,
                 Goal,
                 userId,
-                select
+                tags
             }
         })
 
 
 
     };
-    const dltPost = (postId) => {
+
+    const addInitialPost = (posts) => {
+        dispatchPostData({
+            type: "ADD_Initial_POST",
+            payload: {
+               posts
+            }
+        })
+    };
+
+
+    const dltPost = (id) => {
         dispatchPostData({
             type: "DLT_POST",
             payload: {
-                postId,
+                id,
             },
         })
     };
@@ -83,7 +99,8 @@ const PostContextProvider = ({ children }) => {
         <PostContext.Provider value={{
             PostData,
             addPost,
-            dltPost
+            dltPost,
+            addInitialPost
         }}>
 
             {children}

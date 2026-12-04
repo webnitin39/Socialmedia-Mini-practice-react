@@ -16,12 +16,12 @@ const CreatePost = () => {
     const handleSubmit = (event) => {
         event.preventDefault()
 
-        const Title = TitleElement.current.value
-        const Description = DescriptionElement.current.value
+        const title = TitleElement.current.value
+        const body= DescriptionElement.current.value
         const Goal = GoalElement.current.value
-        const UserId = userIdElement.current.value
-        const Select = selectElement.current.value
-        const postId = new Date().toLocaleString()
+        const userId = userIdElement.current.value
+        const tags = selectElement.current.value
+        const id = new Date().toLocaleString()
 
 
          TitleElement.current.value=""
@@ -33,12 +33,12 @@ const CreatePost = () => {
 
 
         addPost(
-            Title,
-            Description,
+            title,
+            body,
             Goal,
-            UserId,
-            Select,
-            postId
+            userId,
+            tags,
+            id
         )
     }
 

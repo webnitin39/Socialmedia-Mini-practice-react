@@ -7,11 +7,20 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import Header from './components/Header';
 import Sidebar from './components/Sidebar';
 import Footer from './components/Footer';
-import PostList from './components/PostList';
+// import PostList from './components/PostList';
 
 import PostContextProvider from './store/Post-context-store';
 import CreatePost from './components/CreatePost';
 import { useState } from 'react';
+// import PostList from './components/postList'; 
+import PostList from './components/PostList';
+
+// in dino file ko import karne per kaam ho raha hai jabki file ek hai mere paas 
+// // import PostList from './components/postList'; 
+// import PostList from './components/PostList';
+// iska samajh hi nahi aaya kuchh
+
+
 
 function App() {
 
